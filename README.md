@@ -46,6 +46,9 @@ Changes made for Android 14 / LineageOS 21 are listed in
   `SettingsLib` / `SpaLib` bundles.
 * **Properties**: `vendor.audio.dolby.ds2.*` is left at the stock value
   (`false`), the DS2 offload path is not enabled on this SoC.
+* **DAX configuration**: `dax-default.xml` and `ro.vendor.dolby.dax.version`
+  are the stock ones of this device (`DAX3_3.6.1.6_r1`), the upstream ones
+  are tuned for other hardware.
 
 ## Not included
 

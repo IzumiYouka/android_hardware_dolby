@@ -50,9 +50,11 @@ PRODUCT_COPY_FILES += \
     $(DOLBY_PATH)/proprietary/vendor/lib64/soundfx/libswvqe.so:$(TARGET_COPY_OUT_VENDOR)/lib64/soundfx/libswvqe.so
 
 # Dolby properties.
+# The DAX version and the dax-default.xml are the stock ones of this device,
+# the upstream ones are tuned for other hardware.
 # vendor.audio.dolby.ds2.* is intentionally left untouched: the stock ROM keeps
 # the DS2 offload path disabled on this SoC.
 PRODUCT_VENDOR_PROPERTIES += \
-    ro.vendor.dolby.dax.version=DAX3_3.6.0.12_r1 \
+    ro.vendor.dolby.dax.version=DAX3_3.6.1.6_r1 \
     ro.vendor.audio.dolby.dax.support=true \
     ro.vendor.audio.dolby.surround.enable=true
