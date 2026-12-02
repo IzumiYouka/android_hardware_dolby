@@ -10,7 +10,9 @@ soong_namespace {
 // instead"), so the Dolby blobs are imported as prebuilt modules.
 //
 // They stay in /vendor (they are vendor HAL blobs), the sound effect libraries
-// in /vendor/lib64/soundfx.
+// in /vendor/lib/soundfx and /vendor/lib64/soundfx. The audio HAL on alioth is
+// 32-bit, so the 32-bit blobs in /vendor/lib are the ones the HAL actually loads;
+// the 64-bit-only port previously shipped here could never be dlopened by it.
 //
 // check_elf_files is disabled: these blobs are not built from source, so the
 // DT_SONAME/DT_NEEDED/symbol checks against the A14 stubs cannot be satisfied.
@@ -60,8 +62,20 @@ cc_prebuilt_library_shared {
                 "libdl",
             ],
         },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/libdapparamstorage.so"],
+            shared_libs: [
+                "libcutils",
+                "liblog",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
     },
-    compile_multilib: "64",
+    compile_multilib: "both",
     strip: {
         none: true,
     },
@@ -87,8 +101,22 @@ cc_prebuilt_library_shared {
                 "libdl",
             ],
         },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/libdeccfg.so"],
+            shared_libs: [
+                "libcutils",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "vendor.dolby.hardware.dms@2.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
     },
-    compile_multilib: "64",
+    compile_multilib: "both",
     strip: {
         none: true,
     },
@@ -171,8 +199,21 @@ cc_prebuilt_library_shared {
                 "libdl",
             ],
         },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/vendor.dolby.hardware.dms@2.0.so"],
+            shared_libs: [
+                "libcutils",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
     },
-    compile_multilib: "64",
+    compile_multilib: "both",
     strip: {
         none: true,
     },
@@ -258,8 +299,24 @@ cc_prebuilt_library_shared {
                 "libdl",
             ],
         },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/soundfx/libhwdap.so"],
+            shared_libs: [
+                "libaudioutils",
+                "libcutils",
+                "libdapparamstorage",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "vendor.dolby.hardware.dms@2.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
     },
-    compile_multilib: "64",
+    compile_multilib: "both",
     strip: {
         none: true,
     },
@@ -288,8 +345,24 @@ cc_prebuilt_library_shared {
                 "libdl",
             ],
         },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/soundfx/libswdap.so"],
+            shared_libs: [
+                "libaudioutils",
+                "libcutils",
+                "libdapparamstorage",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "vendor.dolby.hardware.dms@2.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
     },
-    compile_multilib: "64",
+    compile_multilib: "both",
     strip: {
         none: true,
     },
@@ -318,8 +391,24 @@ cc_prebuilt_library_shared {
                 "libdl",
             ],
         },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/soundfx/libswgamedap.so"],
+            shared_libs: [
+                "libaudioutils",
+                "libcutils",
+                "libdapparamstorage",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "vendor.dolby.hardware.dms@2.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
     },
-    compile_multilib: "64",
+    compile_multilib: "both",
     strip: {
         none: true,
     },
@@ -348,8 +437,24 @@ cc_prebuilt_library_shared {
                 "libdl",
             ],
         },
+        android_arm: {
+            srcs: ["proprietary/vendor/lib/soundfx/libswvqe.so"],
+            shared_libs: [
+                "libaudioutils",
+                "libcutils",
+                "libdapparamstorage",
+                "libhidlbase",
+                "liblog",
+                "libutils",
+                "vendor.dolby.hardware.dms@2.0",
+                "libc++",
+                "libc",
+                "libm",
+                "libdl",
+            ],
+        },
     },
-    compile_multilib: "64",
+    compile_multilib: "both",
     strip: {
         none: true,
     },
